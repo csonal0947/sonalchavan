@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import './Home.css';
 
 const Home = () => {
-  const roles = ['Full Stack Developer', 'Python Enthusiast', 'React Developer', 'Creative Problem Solver'];
+  const roles = ['AI Engineer', 'Generative AI Developer', 'LangChain & LangGraph Builder', 'Python Full Stack Developer'];
   const [roleIndex, setRoleIndex] = useState(0);
   const [text, setText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
@@ -40,7 +40,7 @@ const Home = () => {
         <div className="hero-content">
           <div className="hero-badge">
             <span className="badge-dot"></span>
-            <span>Available for opportunities</span>
+            <span>Open to AI Engineer / GenAI roles</span>
           </div>
           <h1 className="hero-greeting">Hi, I'm</h1>
           <h2 className="hero-name gradient-text">Sonal Chavan</h2>
@@ -49,9 +49,9 @@ const Home = () => {
             <span className="cursor">|</span>
           </div>
           <p className="hero-description">
-            I craft elegant, performant web applications with modern technologies.
-            Passionate about creating seamless user experiences and turning complex 
-            problems into simple, beautiful solutions.
+            I build AI-powered applications end to end: agentic workflows with LangGraph,
+            RAG pipelines with LangChain, and fast Python backends with FastAPI and Django,
+            all the way to a React frontend and production deployment.
           </p>
           <div className="hero-cta">
             <Link to="/projects" className="cta-primary">
@@ -65,13 +65,18 @@ const Home = () => {
           </div>
           <div className="hero-stats">
             <div className="stat-item">
-              <span className="stat-number">6+</span>
-              <span className="stat-label">Projects</span>
+              <span className="stat-number">5</span>
+              <span className="stat-label">AI & Full Stack Projects</span>
             </div>
             <div className="stat-divider"></div>
             <div className="stat-item">
-              <span className="stat-number">5+</span>
-              <span className="stat-label">Technologies</span>
+              <span className="stat-number">4</span>
+              <span className="stat-label">LLM Providers</span>
+            </div>
+            <div className="stat-divider"></div>
+            <div className="stat-item">
+              <span className="stat-number">6 mo</span>
+              <span className="stat-label">Full Stack Internship</span>
             </div>
           </div>
         </div>
@@ -84,11 +89,32 @@ const Home = () => {
             </div>
           </div>
           <div className="floating-tags">
-            <span className="float-tag tag-1"> React</span>
-            <span className="float-tag tag-2"> Django</span>
-            <span className="float-tag tag-3"> Flask</span>
-            <span className="float-tag tag-4"> MySQL</span>
+            <span className="float-tag tag-1"> LangGraph</span>
+            <span className="float-tag tag-2"> LangChain</span>
+            <span className="float-tag tag-3"> FastAPI</span>
+            <span className="float-tag tag-4"> Python</span>
           </div>
+        </div>
+      </section>
+
+      <section className="experience-section">
+        <div className="experience-header">
+          <span className="section-tag">Experience</span>
+          <h2 className="gradient-text">Where I've Worked</h2>
+        </div>
+        <div className="experience-card glass-card">
+          <div className="experience-top">
+            <div>
+              <h3>Python Full Stack Developer Intern</h3>
+              <span className="experience-company">ENVISION</span>
+            </div>
+            <span className="experience-date">Dec 2025 - Jun 2026</span>
+          </div>
+          <ul className="experience-points">
+            <li>Built and deployed multiple full stack CRUD applications with Python (Django, Django REST Framework, FastAPI, Flask) and React.js, focusing on REST API design, JWT authentication, and relational data modeling (MySQL, PostgreSQL).</li>
+            <li>Applied OOP principles and responsive UI design, shipped through production deployment workflows (Render, Netlify, Vercel).</li>
+            <li>Collaborated through Git / GitHub-based workflows, including branching, pull requests, and code reviews.</li>
+          </ul>
         </div>
       </section>
 
