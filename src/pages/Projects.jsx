@@ -3,61 +3,40 @@ import './Projects.css';
 const Projects = () => {
   const projects = [
     {
-      title: 'StockLens',
-      description: 'A full-stack stock prediction portal featuring live prices for commodities (Gold, Silver, Crude Oil) in INR, real-time currency rates, and Indian government bond yields. Built with a Django REST backend and React frontend with user authentication.',
-      technologies: ['React', 'Vite', 'Django', 'REST API', 'PostgreSQL', 'Python'],
+      title: 'HireMate AI - Agentic Recruitment Assistant',
+      label: 'Agentic AI',
+      description: 'A stateful multi-agent workflow built with LangGraph: a supervisor agent routes work to resume-screening, job-matching, and outreach-drafting agents. Human-in-the-loop approvals pause the graph so a recruiter can approve, edit, or reject steps from a React dashboard. Includes a LangChain RAG pipeline with pgvector, PostgreSQL checkpointing, LangSmith tracing and evaluation, and live streaming over Server-Sent Events.',
+      technologies: ['LangGraph', 'LangChain', 'LangSmith', 'RAG', 'pgvector', 'FastAPI', 'React', 'Docker'],
+      githubLink: 'https://github.com/csonal0947/HireMate-AI'
+    },
+    {
+      title: 'Resume AI - GenAI Resume Optimization SaaS',
+      label: 'Generative AI SaaS',
+      description: 'Upload a resume and job description to get an ATS match score, missing keyword and skill breakdown, an AI-rewritten resume, and a tailored cover letter, exportable as PDF / DOCX. Supports Claude, OpenAI, and Gemini behind one provider-agnostic interface, with a hallucination guardrail so the AI cannot invent skills.',
+      technologies: ['FastAPI', 'SQLAlchemy 2.0', 'PostgreSQL', 'Celery', 'Redis', 'Claude', 'OpenAI', 'Gemini', 'Stripe', 'React'],
+      githubLink: 'https://github.com/csonal0947/Resume-AI'
+    },
+    {
+      title: 'Pet Name Generator',
+      label: 'LLM App',
+      description: 'A React + FastAPI app that generates context-aware suggestions with LangChain and the Groq LLM API, using prompt-engineered templates exposed through REST endpoints.',
+      technologies: ['LangChain', 'Groq', 'Prompt Engineering', 'FastAPI', 'React'],
+      githubLink: 'https://github.com/csonal0947/Pet_name_generator'
+    },
+    {
+      title: 'StockLens - Stock Analysis Platform',
+      description: 'A full stack stock analysis platform with React.js and Django REST Framework, JWT authentication, and PostgreSQL persistence. Backend proxy APIs aggregate data from multiple financial data sources, with pagination and query optimization.',
+      technologies: ['React', 'Django REST Framework', 'JWT', 'PostgreSQL', 'Python'],
       image: '/StockLens_img.png',
       liveLink: 'https://stock-lens-six.vercel.app/',
       githubLink: 'https://github.com/csonal0947/StockLens'
     },
     {
-      title: 'MyDiary - Django Blog',
-      description: 'A full-featured blog application built with Django. Users can create, read, update, and delete blog posts with a clean, user-friendly interface. Includes authentication, rich text editing, and responsive design.',
-      technologies: ['Python', 'Django', 'HTML', 'CSS', 'SQLite'],
-      image: '/MyDiary.png',
-      liveLink: 'https://github.com/csonal0947/Django-Blog'
-    },
-    {
-      title: 'Expense Tracker',
-      description: 'A Flask-based expense tracking application to manage and monitor personal finances. Features include adding, editing, and deleting expenses with an intuitive user interface.',
-      technologies: ['Python', 'Flask', 'HTML', 'CSS', 'SQLite'],
-      image: '/Expense_tracker.png',
-      liveLink: 'https://github.com/csonal0947/Expense-Tracker'
-    },
-    {
-      title: 'Weather Forecast App',
-      description: 'A weather forecast application featuring real-time temperature, humidity, wind speed, and city-based search. Built by connecting frontend with OpenWeather API for hands-on API integration experience.',
-      technologies: ['HTML', 'CSS', 'JavaScript', 'OpenWeather API'],
-      image: '/weather-app.png',
-      liveLink: 'https://lnkd.in/dzh26Vsw'
-    },
-    {
-      title: 'Twitter Clone',
-      description: 'A lightweight Twitter-clone with features including compose tweets, like/retweet, explore feed, bookmarks, and user profile.',
-      technologies: ['React', 'JavaScript', 'Tailwind CSS'],
-      image: '/twitter-clone.png',
-      liveLink: 'https://lnkd.in/dvtA8S_S'
-    },
-    {
-      title: 'Vegetable Market Website',
-      description: 'A responsive vegetable market website that strengthened skills in layout design, responsiveness, and clean UI development.',
-      technologies: ['HTML', 'CSS', 'Bootstrap'],
-      image: '/vegetable-market.png',
-      liveLink: 'https://lnkd.in/dGKf-7CA'
-    },
-    {
-      title: 'Montana Resort',
-      description: 'A clean and modern hotel website frontend showcasing elegant design principles and responsive layout for the hospitality industry.',
-      technologies: ['HTML', 'CSS', 'Bootstrap'],
-      image: '/Montana-Resort.png',
-      liveLink: 'https://lnkd.in/dyEZrK8R'
-    },
-    {
-      title: 'Pomodoro Timer App',
-      description: 'A minimalist productivity app implementing the Pomodoro Technique. Features customizable focus & break durations, animated circular progress ring, dark/light theme toggle, session tracking & statistics, confetti celebration on completion, and audio notifications.',
-      technologies: ['React 18', 'Vite', 'CSS Variables', 'Web Audio API'],
-      image: '/Pomodoro_timer_app.png',
-      liveLink: 'https://adorable-mochi-ecf53f.netlify.app/'
+      title: 'Student Attendance Tracker',
+      label: 'Mobile App',
+      description: 'A cross-platform React Native + Expo app for teachers to record attendance and fees, with parent-facing visibility, Firebase / Firestore real-time sync, and security rules controlling teacher and parent access.',
+      technologies: ['React Native', 'Expo', 'Firebase', 'Firestore'],
+      githubLink: 'https://github.com/csonal0947/Student_attendance_app'
     }
   ];
 
@@ -71,7 +50,7 @@ const Projects = () => {
       <div className="projects-header">
         <span className="section-tag">Portfolio</span>
         <h1 className="gradient-text">Featured Projects</h1>
-        <p>A showcase of my recent work and experiments</p>
+        <p>AI and full stack projects I've built end to end</p>
       </div>
 
       <div className="projects-grid">
@@ -83,21 +62,34 @@ const Projects = () => {
           >
             <div className="project-image-wrapper">
               <div className="project-image">
-                {project.image.startsWith('/') ? (
+                {project.image ? (
                   <img src={project.image} alt={project.title} />
                 ) : (
-                  <span className="project-emoji">{project.image}</span>
+                  <div className="project-placeholder">
+                    <span className="placeholder-label">{project.label}</span>
+                    <span className="placeholder-title gradient-text">{project.title.split(' - ')[0]}</span>
+                  </div>
                 )}
               </div>
               <div className="project-overlay">
-                <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="overlay-link">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                    <polyline points="15 3 21 3 21 9"/>
-                    <line x1="10" y1="14" x2="21" y2="3"/>
-                  </svg>
-                  <span>View Project</span>
-                </a>
+                {project.liveLink && (
+                  <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="overlay-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                      <polyline points="15 3 21 3 21 9"/>
+                      <line x1="10" y1="14" x2="21" y2="3"/>
+                    </svg>
+                    <span>Live Demo</span>
+                  </a>
+                )}
+                {project.githubLink && (
+                  <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className="overlay-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                    </svg>
+                    <span>GitHub</span>
+                  </a>
+                )}
               </div>
             </div>
             <div className="project-content">
